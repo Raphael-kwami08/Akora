@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#fbf9f5" />
+<title>Akora — Let your words be heard</title>
+<meta name="description" content="A simple way to explore text to speech in Twi, Ewe and Ga. Free to use, no account needed." />
+<style>
+:root{color-scheme:light;--bg:#fbf9f5;--surface:#fff;--ink:#181934;--muted:#66697b;--line:#e7e3e6;--primary:#3c30a4;--primary-hover:#30258e;--primary-soft:#f1efff;--orange:#d95231;--orange-soft:#fff0e7;--beige:#f6eee3;--mint:#dff4ea;--teal:#1a6350;--warning:#fff3df;--warning-ink:#744d16;--danger:#a0342b;--danger-soft:#fff0ee;--shadow:0 30px 80px rgba(29,22,78,.075),0 4px 13px rgba(29,22,78,.03);--radius:22px;--font:Inter,'Inter Display','Noto Sans',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:92px}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.58;-webkit-font-smoothing:antialiased}button,textarea,input{font:inherit}button{cursor:pointer}a{color:inherit}a,button,textarea{touch-action:manipulation}::selection{background:#fbd4c2;color:#211a40}:focus-visible{outline:3px solid #ee975b!important;outline-offset:4px}button:disabled{cursor:not-allowed;opacity:.5}.container{width:min(1152px,calc(100% - 56px));margin-inline:auto}.hidden{display:none!important}
+/* Navigation */
+.site-header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 91%,transparent);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}.nav{min-height:80px;display:flex;align-items:center;gap:40px}.brand{display:inline-flex;align-items:center;gap:11px;text-decoration:none;font-size:26px;font-weight:800;line-height:1;letter-spacing:-.075em;white-space:nowrap}.mark{width:36px;height:36px;border-radius:11px;background:var(--primary);display:grid;place-items:center;position:relative;overflow:hidden}.mark:before,.mark:after{content:"";position:absolute;width:8px;border:2px solid white;border-radius:50%;transform:rotate(24deg)}.mark:before{height:19px;left:10px}.mark:after{height:11px;right:9px;opacity:.82}.navlinks{display:flex;align-items:center;gap:31px;margin-left:auto}.navlinks a{font-size:13px;font-weight:650;text-decoration:none;color:var(--muted);transition:color .2s}.navlinks a:hover{color:var(--ink)}.head-actions{display:flex;align-items:center;gap:13px}.free-label{font-size:11px;color:var(--teal);background:var(--mint);padding:7px 12px;border-radius:50px;font-weight:800;white-space:nowrap}.icon-button{width:44px;height:44px;border:1px solid var(--line);display:grid;place-items:center;background:var(--surface);color:var(--ink);border-radius:50%;font-size:19px;line-height:1}
+/* Intro */
+.hero{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(280px,.82fr);align-items:center;gap:36px;padding-top:73px;padding-bottom:48px}.eyebrow{font-size:11px;letter-spacing:.155em;font-weight:850;text-transform:uppercase;color:var(--primary);display:inline-flex;align-items:center;gap:10px}.eyebrow:before{content:"";width:18px;height:2px;background:var(--orange);border-radius:2px}.hero h1{font-size:clamp(46px,6vw,82px);font-weight:760;letter-spacing:-.075em;line-height:1.03;margin:22px 0 22px;max-width:760px}.hero h1 em{font-family:Georgia,'Noto Serif',serif;color:var(--orange);font-weight:400;letter-spacing:-.067em}.hero-lede{font-size:16px;line-height:1.72;letter-spacing:-.008em;max-width:510px;color:var(--muted);margin:0}.hero-secondary{display:flex;align-items:center;gap:13px;margin-top:25px;color:var(--muted);font-size:12px;font-weight:550}.hero-secondary .dot{width:5px;height:5px;border-radius:50%;background:var(--orange)}.language-art{height:245px;position:relative;display:flex;align-items:center;justify-content:center}.art-orbit{width:310px;height:234px;background:#efeaf6;border-radius:54% 46% 61% 39% / 49% 53% 47% 51%;transform:rotate(-11deg);position:absolute;right:20px}.art-orbit:before{content:"";position:absolute;inset:33px;border:1px solid rgba(60,48,164,.18);border-radius:50%}.art-orbit:after{content:"";position:absolute;inset:63px;border:1px solid rgba(60,48,164,.15);border-radius:50%}.word-card{position:absolute;background:var(--surface);border:1px solid var(--line);padding:14px 22px;border-radius:14px;box-shadow:0 14px 28px #2d286a12;display:flex;gap:14px;align-items:center;z-index:2;white-space:nowrap}.word-card span{font-family:Georgia,'Noto Serif',serif;font-size:28px;line-height:1.05;letter-spacing:-.03em}.word-card small{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.12em;font-weight:800}.w1{top:16px;right:47px;transform:rotate(6deg)}.w2{top:103px;right:107px;transform:rotate(-5deg)}.w3{bottom:6px;right:5px;transform:rotate(4deg)}.w2 span{color:var(--orange)}.w3 span{color:var(--primary)}
+/* Tool / interaction */
+.tool{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}.tool-top{padding:27px 37px 25px;border-bottom:1px solid var(--line);display:flex;align-items:baseline;justify-content:space-between;gap:20px}.tool-kicker{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:850;color:var(--primary)}.tool-title{font-size:24px;font-weight:760;line-height:1.25;letter-spacing:-.045em;margin:6px 0 0}.tool-step-note{font-size:12px;color:var(--muted);margin:0}.tool-main{padding:31px 37px 27px}.form-label{font-size:13px;font-weight:750;letter-spacing:-.006em;display:block;margin:0 0 12px}.step-index{font-weight:850;color:var(--orange);font-size:11px;letter-spacing:.02em;margin-right:9px}.lang-picker{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:31px}.lang-tab{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;min-height:66px;padding:14px 18px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:13px;transition:border-color .2s,background .2s}.lang-tab:hover{border-color:#bab2e8}.lang-tab.active{border-color:var(--primary);background:var(--primary-soft);box-shadow:inset 0 0 0 1px var(--primary)}.lang-tab strong{font-size:15px;font-weight:750}.lang-tab small{font-size:10px;font-weight:800;color:var(--teal);letter-spacing:0;white-space:nowrap}.lang-tab .beta{color:var(--muted)}.tool-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(255px,1fr);gap:36px}.tool-grid>.voice-side{border-left:1px solid var(--line);padding-left:35px}.field-top{display:flex;justify-content:space-between;gap:16px;align-items:center}.textentry{display:block;width:100%;min-height:240px;resize:vertical;border:1px solid var(--line);border-radius:13px;background:var(--bg);color:var(--ink);padding:19px 21px;font-size:14px;line-height:1.8;outline:0;transition:border .2s,box-shadow .2s}.textentry::placeholder{color:#9a98a7}.textentry:focus{border-color:var(--primary);box-shadow:0 0 0 4px color-mix(in srgb,var(--primary) 10%,transparent)}.textentry.too-long{border-color:var(--danger)}.under-input{display:flex;align-items:start;justify-content:space-between;gap:15px;margin-top:10px}.microcopy{font-size:11px;line-height:1.5;color:var(--muted);margin:0}.counter{font-variant-numeric:tabular-nums;font-size:12px;font-weight:750;color:var(--muted);white-space:nowrap}.counter.bad{color:var(--danger)}.text-clear{min-height:44px;border:0;background:transparent;color:var(--primary);font-size:12px;font-weight:750;padding:7px 0}.voice-side .form-label{margin-bottom:15px}.voice-list{display:grid;gap:11px}.voice-option{display:flex;gap:13px;align-items:center;min-height:82px;padding:13px 13px;border:1px solid var(--line);border-radius:13px;transition:.2s;cursor:pointer;background:var(--surface)}.voice-option:hover{border-color:#b9b4d9}.voice-option.chosen{border-color:var(--primary);background:var(--primary-soft)}.voice-symbol{width:44px;height:44px;background:var(--beige);color:var(--orange);border-radius:10px;display:grid;place-items:center;flex:none;font-size:22px}.voice-option.chosen .voice-symbol{background:#e4e1ff;color:var(--primary)}.voice-meta{flex:1;min-width:0}.voice-meta strong{display:block;font-size:13px;font-weight:770}.voice-meta small{display:block;font-size:11px;color:var(--muted);line-height:1.5;margin-top:4px}.preview{border:1px solid var(--line);border-radius:50%;width:44px;height:44px;display:grid;place-items:center;background:var(--surface);color:var(--primary);font-size:12px;flex:none}.preview:disabled{opacity:.65}.voice-note{margin:15px 0 0;color:var(--muted);font-size:11px;line-height:1.6}.tool-bottom{border-top:1px solid var(--line);background:color-mix(in srgb,var(--bg) 54%,var(--surface));padding:20px 37px 22px;display:flex;align-items:center;justify-content:space-between;gap:22px}.bottom-copy{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--muted)}.circle-check{display:grid;place-items:center;border-radius:50%;background:var(--mint);color:var(--teal);width:25px;height:25px;font-size:13px;font-weight:800;flex:none}.primary{border:0;background:var(--primary);color:#fff;font-weight:780;min-height:52px;display:inline-flex;align-items:center;justify-content:center;gap:18px;padding:13px 23px;border-radius:12px;transition:background .2s,transform .2s;white-space:nowrap}.primary:not(:disabled):hover{background:var(--primary-hover);transform:translateY(-1px)}.primary .arrow{font-size:21px;font-weight:450}.secondary{border:1px solid var(--line);color:var(--ink);background:var(--surface);border-radius:10px;padding:11px 17px;min-height:46px;font-size:13px;font-weight:750}.secondary:hover{border-color:var(--primary)}.notice{display:flex;gap:11px;align-items:flex-start;border-top:1px solid var(--line);padding:16px 37px;color:var(--muted);font-size:11px;line-height:1.6}.notice .asterisk{font-size:17px;color:var(--orange);font-weight:850;line-height:1}.notice p{margin:0}.tool-state{padding:0 37px}.status{margin-top:3px;margin-bottom:22px;border:1px solid var(--line);border-radius:13px;background:var(--primary-soft);padding:18px 19px;font-size:13px;line-height:1.7}.status p{margin:8px 0}.status.warn{background:var(--warning);color:var(--warning-ink)}.status.error{background:var(--danger-soft);color:var(--danger)}.progress-line{height:4px;background:var(--line);border-radius:2px;overflow:hidden;margin-top:13px}.progress-line span{display:block;height:100%;width:38%;background:var(--primary);animation:load 1.6s ease-in-out infinite alternate}@keyframes load{to{transform:translateX(170%)}}.result{border:1px solid var(--line);background:var(--surface);border-radius:13px;padding:21px;margin-bottom:22px}.result audio{display:block;width:100%;margin:13px 0}.result-meta{font-size:11px;color:var(--muted)}.result-title{font-size:17px;letter-spacing:-.035em;font-weight:760;margin:4px 0}.result-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:10px}.result-actions a{color:var(--primary);font-weight:700;font-size:12px}
+/* Recents */
+.recents{margin:22px 0 0;border-bottom:1px solid var(--line)}.recents>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:20px 4px;cursor:pointer}.recents>summary::-webkit-details-marker{display:none}.recents-heading{font-size:13px;font-weight:770}.recents-heading span{font-weight:470;color:var(--muted);font-size:12px;margin-left:8px}.summary-arrow{font-size:20px;color:var(--muted)}.history-content{padding:5px 4px 24px}.history-row{display:flex;gap:12px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding:14px 0}.history-row p{margin:0;font-size:12px;max-width:680px;overflow-wrap:anywhere}.history-row button{border:1px solid var(--line);background:var(--surface);padding:8px 11px;border-radius:8px;color:var(--ink)}.history-actions{margin-top:14px}.history-actions button{border:0;background:none;color:var(--primary);font-size:12px;font-weight:750;padding:7px 0}
+/* sections */
+.section{padding:120px 0}.section.alt{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.section-heading{font-size:clamp(30px,3.6vw,49px);line-height:1.12;letter-spacing:-.065em;margin:13px 0 0;font-weight:760;max-width:640px}.section-summary{font-size:14px;color:var(--muted);max-width:450px;line-height:1.8;margin:17px 0 0}.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;margin-top:62px}.step{padding-top:22px;border-top:1px solid var(--line)}.step-number{font-family:Georgia,serif;font-size:34px;color:var(--orange);line-height:1}.step h3{font-size:18px;letter-spacing:-.035em;margin:23px 0 7px}.step p{font-size:13px;line-height:1.75;max-width:280px;color:var(--muted);margin:0}.section-topline{display:flex;justify-content:space-between;align-items:end;gap:30px}.section-link{color:var(--primary);font-size:13px;font-weight:770;text-decoration:none;white-space:nowrap;padding-bottom:5px}.voice-showcase{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:43px}.showcase-card{min-height:231px;border:1px solid var(--line);border-radius:20px;padding:29px;position:relative;overflow:hidden;background:var(--orange-soft)}.showcase-card:nth-child(2){background:var(--primary-soft)}.showcase-card .big-graphic{position:absolute;right:26px;top:17px;font-family:Georgia,serif;font-size:110px;letter-spacing:-.12em;opacity:.15;color:var(--orange);line-height:1}.showcase-card:nth-child(2) .big-graphic{color:var(--primary)}.showcase-card h3{font-size:23px;font-weight:770;letter-spacing:-.05em;margin:15px 0 8px}.showcase-card p{font-size:13px;color:var(--muted);max-width:260px;margin:0 0 27px;line-height:1.6}.link-btn{min-height:44px;border:0;background:transparent;color:var(--primary);font-size:13px;font-weight:800;padding:0;text-decoration:underline;text-underline-offset:4px}.language-list{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}.language-card{min-height:247px;border:1px solid var(--line);border-radius:18px;background:var(--surface);padding:26px;display:flex;flex-direction:column}.language-card:nth-child(2){background:#fffaf3}.language-card:nth-child(3){background:#f8f7ff}.language-card .lang-head{display:flex;justify-content:space-between;align-items:center;gap:8px}.lang-head strong{font-size:15px}.tiny-badge{font-size:10px;font-weight:800;color:var(--teal);background:var(--mint);padding:5px 9px;border-radius:50px}.tiny-badge.beta{background:var(--beige);color:#8e5d19}.language-phrase{font-size:31px;font-family:Georgia,'Noto Serif',serif;letter-spacing:-.035em;margin:32px 0 7px;color:var(--ink)}.language-card p{font-size:11px;line-height:1.65;color:var(--muted);margin:0;min-height:40px}.language-card a{display:inline-block;font-size:12px;font-weight:800;color:var(--primary);margin-top:auto;padding-top:18px;text-decoration:none}.faq-split{display:grid;grid-template-columns:.8fr 1.2fr;gap:80px}.faq-list details{border-bottom:1px solid var(--line);padding:0}.faq-list summary{font-size:14px;font-weight:700;cursor:pointer;padding:21px 35px 21px 0;position:relative;list-style:none}.faq-list summary::-webkit-details-marker{display:none}.faq-list summary:after{content:'+';position:absolute;right:0;top:16px;font-size:23px;font-weight:300;color:var(--orange)}.faq-list details[open] summary:after{content:'−'}.faq-list details p{color:var(--muted);font-size:13px;line-height:1.75;max-width:620px;margin:0 0 24px}
+/* inner pages */
+.inner-page{padding-top:95px;padding-bottom:120px;min-height:65vh}.back-link{display:inline-flex;color:var(--primary);font-weight:750;font-size:12px;text-decoration:none}.inner-page h1{font-size:clamp(42px,5.2vw,68px);letter-spacing:-.07em;line-height:1.06;margin:31px 0 20px}.content-paper{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:42px;max-width:800px;margin-top:38px}.content-paper p{color:var(--muted);font-size:15px;line-height:1.9;margin:0 0 18px}.content-paper h2{font-size:22px;letter-spacing:-.04em;margin-top:38px}.page-note{font-size:12px;color:var(--muted)}
+/* footer */
+footer{background:#1b1c3d;color:#f6f5fb;padding:75px 0 55px}.footer-content{display:grid;grid-template-columns:2fr repeat(3,1fr);gap:35px}.footer-brand .brand{font-size:28px}.footer-brand .mark{background:var(--orange)}.footer-brand p{max-width:260px;font-size:13px;color:#bfc0cf;margin:20px 0 0;line-height:1.8}.foot-col h4{font-size:12px;margin:4px 0 23px;color:#f8f7fe}.foot-col a{display:block;font-size:12px;color:#bfc0cf;text-decoration:none;margin:13px 0}.foot-col a:hover{color:#fff}.footer-bottom{border-top:1px solid #3a3b59;margin-top:65px;padding-top:24px;font-size:11px;color:#aaaec5;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+/* modal */
+#modalWrap{position:fixed;inset:0;z-index:60;background:#141326a8;display:flex;align-items:center;justify-content:center;padding:24px;backdrop-filter:blur(6px)}#modal{width:min(100%,530px);max-height:92vh;overflow:auto;background:var(--surface);border-radius:21px;padding:31px;box-shadow:0 26px 90px #13102840}#modal h3{font-size:24px;font-weight:780;letter-spacing:-.05em;line-height:1.25;margin:0 0 13px}#modal p{font-size:13px;color:var(--muted);line-height:1.75}#modal label{font-weight:750;font-size:12px;display:block;margin:18px 0 10px}#modal textarea{min-height:130px;width:100%;resize:vertical;background:var(--bg);border:1px solid var(--line);color:var(--ink);padding:15px;border-radius:10px;line-height:1.7}.modal-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.modal-actions button{white-space:normal;text-align:center;flex:1;min-width:170px}.modal-note{font-size:11px;color:var(--muted)}
+/* dark */
+:root.dark{color-scheme:dark;--bg:#141426;--surface:#202039;--ink:#f6f4ff;--muted:#c1bfd4;--line:#3b3a56;--primary:#a69cff;--primary-hover:#c4beff;--primary-soft:#302e56;--orange:#ff9875;--orange-soft:#3b2938;--beige:#342f3e;--mint:#28483d;--teal:#a1e2c1;--warning:#453821;--warning-ink:#f7d999;--danger:#ffaca1;--danger-soft:#4b2a31;--shadow:0 22px 70px #0005}.dark .mark{background:#5549c7}.dark .art-orbit{background:#383451}.dark .w1,.dark .w2,.dark .w3{background:var(--surface)}.dark .voice-option.chosen .voice-symbol{background:#443a76}.dark .language-card:nth-child(2){background:#292638}.dark .language-card:nth-child(3){background:#272744}.dark .showcase-card:nth-child(1){background:#3b2938}.dark .showcase-card:nth-child(2){background:#302e56}.dark .textentry::placeholder{color:#9b99b2}.dark .primary{background:#8d81ff;color:#17102f}.dark .primary:not(:disabled):hover{background:#b2aaff}.dark .lang-tab.active{border-color:#a69cff}.dark footer{background:#101022}
+/* breakpoints */
+@media(max-width:950px){.hero{grid-template-columns:1fr .7fr;gap:0}.hero h1{font-size:clamp(43px,5.8vw,65px)}.art-orbit{right:0;transform:scale(.83) rotate(-11deg)}.language-art{transform:scale(.9);transform-origin:right center}.tool-grid{gap:22px}.tool-grid>.voice-side{padding-left:22px}.footer-content{grid-template-columns:1.5fr repeat(2,1fr);row-gap:34px}.faq-split{gap:35px}.navlinks{gap:20px}}
+@media(max-width:700px){.container{width:min(100% - 36px,580px)}.nav{min-height:69px;gap:12px}.brand{font-size:24px}.navlinks{gap:15px;margin-left:auto}.navlinks a:nth-child(2),.navlinks a:nth-child(3){display:none}.free-label{display:none}.hero{grid-template-columns:1fr;padding-top:54px;padding-bottom:29px}.hero h1{font-size:clamp(45px,9.8vw,68px);max-width:570px;margin-top:20px}.hero-lede{font-size:14px;line-height:1.8;max-width:520px}.language-art{display:none}.tool-top{padding:22px 23px 19px}.tool-title{font-size:21px}.tool-main{padding:24px 23px}.tool-grid{grid-template-columns:1fr;gap:32px}.tool-grid>.voice-side{border-left:0;border-top:1px solid var(--line);padding-left:0;padding-top:25px}.textentry{min-height:230px}.voice-list{grid-template-columns:repeat(2,1fr)}.voice-option{flex-wrap:wrap;gap:9px}.voice-meta{min-width:90px}.voice-symbol{width:38px;height:38px}.preview{margin-left:auto}.tool-bottom{padding:19px 23px}.notice{padding:16px 23px}.tool-state{padding:0 23px}.section{padding:86px 0}.steps,.language-list{gap:14px}.section-heading{font-size:36px}.footer-content{grid-template-columns:repeat(2,1fr)}.footer-brand{grid-column:1/-1}.faq-split{grid-template-columns:1fr;gap:20px}}
+@media(max-width:480px){.container{width:calc(100% - 32px)}.navlinks a:nth-child(4){display:none}.navlinks a{font-size:12px}.navlinks{gap:10px}.brand .mark{width:32px;height:32px}.hero{padding-top:47px;padding-bottom:26px}.hero h1{font-size:clamp(42px,12vw,54px);line-height:1.045;letter-spacing:-.077em}.hero-secondary{font-size:11px;gap:9px;margin-top:19px}.hero-lede{font-size:14px}.tool{border-radius:18px}.tool-top{display:block}.tool-step-note{margin-top:10px}.tool-main{padding:23px 19px}.tool-top{padding:22px 19px}.lang-picker{gap:7px;margin-bottom:26px}.lang-tab{min-height:65px;display:block;padding:11px 10px;text-align:center}.lang-tab strong{display:block;font-size:14px}.lang-tab small{display:block;font-size:9px;margin-top:4px}.textentry{min-height:207px;padding:15px}.voice-list{gap:10px}.voice-option{display:flex;min-height:72px;padding:10px}.voice-symbol{display:none}.voice-meta strong{font-size:12px}.voice-meta small{font-size:10px}.preview{width:44px;height:44px}.tool-bottom{align-items:stretch;flex-direction:column-reverse;padding:16px 19px 18px;gap:14px}.tool-bottom .primary{width:100%}.notice{padding:15px 19px}.tool-state{padding:0 19px}.steps,.voice-showcase,.language-list{grid-template-columns:1fr}.steps{margin-top:38px;gap:28px}.section{padding:73px 0}.section-topline{align-items:start;display:block}.section-link{display:inline-block;margin-top:15px}.section-heading{font-size:34px}.showcase-card{min-height:214px}.faq-list summary{padding-right:28px}.inner-page{padding-top:55px;padding-bottom:70px}.content-paper{padding:24px;margin-top:25px}.footer-content{gap:24px}.footer-bottom{margin-top:43px}#modal{padding:24px}.modal-actions button{flex:1 1 100%}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+/* Explicit dark control surfaces ensure contrast on all Chromium builds. */
+:root.dark .lang-tab{background:#25243e;color:#f6f4ff;border-color:#484561}
+:root.dark .lang-tab.active{background:#37325d;color:#fff;border-color:#a69cff;box-shadow:inset 0 0 0 1px #a69cff}
+:root.dark .lang-tab small{color:#a1e2c1}
+:root.dark .lang-tab small.beta{color:#cbc7df}
+:root.dark .voice-option{background:#25243e;color:#f6f4ff;border-color:#484561}
+:root.dark .voice-option.chosen{background:#37325d;color:#fff;border-color:#a69cff}
+:root.dark .voice-meta strong{color:#f6f4ff}
+:root.dark .voice-meta small{color:#cbc7df}
+:root.dark .preview{background:#272342;color:#d7d1ff;border-color:#686383}
+:root.dark .language-card{background:#24223e}
+:root.dark .secondary{background:#24233e;color:#f6f4ff;border-color:#504d6d}
+:root.dark .icon-button{background:#24233e}
+
+/* Dialogue Studio, intentionally additive to existing Akora tokens */
+.dialogue-soon-badge,.dialogue-badge{display:inline-flex;align-items:center;justify-content:center;min-height:25px;padding:3px 10px;border:1px solid var(--line);border-radius:999px;font-size:11px;font-weight:800;color:var(--ink);background:var(--beige)}
+.dialogue-top-link{display:inline-flex!important;align-items:center;gap:8px;min-height:44px}
+.menu-toggle{display:none}.mobile-menu[hidden]{display:none!important}.mobile-menu{padding:16px 20px 22px;background:var(--surface);border-top:1px solid var(--line);box-shadow:var(--shadow)}.mobile-menu a{display:flex;align-items:center;gap:8px;min-height:48px;color:var(--ink);font-size:14px;font-weight:700;text-decoration:none;border-bottom:1px solid var(--line)}
+.dialogue-teaser{padding-top:50px;padding-bottom:30px}.dialogue-teaser-link{display:grid;grid-template-columns:minmax(0,1fr) minmax(235px,.8fr);align-items:center;gap:45px;min-height:290px;padding:clamp(23px,4vw,50px);background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:var(--radius);text-decoration:none;transition:border-color .2s,transform .2s}.dialogue-teaser-link:hover{border-color:var(--primary);transform:translateY(-2px)}.dialogue-teaser-text h2{font-size:clamp(26px,3.3vw,40px);line-height:1.13;letter-spacing:-.048em;margin:16px 0 10px}.dialogue-teaser-text p{max-width:43ch;color:var(--muted);line-height:1.75;margin:0}.dialogue-learn{display:inline-flex;align-items:center;gap:9px;min-height:44px;color:var(--primary);font-size:13px;font-weight:800;text-decoration:underline;text-underline-offset:4px;margin-top:19px}.dialogue-ghost{display:grid;gap:13px;opacity:.79;pointer-events:none}.dialogue-speaker{min-height:99px;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:18px;display:grid;grid-template-columns:1fr auto;gap:5px}.dialogue-speaker strong{font-size:14px}.dialogue-speaker small{font-size:11px;color:var(--muted)}.dialogue-speaker span{grid-column:1/-1;background:var(--line);width:72%;height:8px;border-radius:5px;margin-top:14px}
+.dialogue-page{padding-top:clamp(70px,9vw,130px);padding-bottom:110px;min-height:75vh;max-width:830px}.dialogue-page h1{font-size:clamp(38px,5.7vw,70px);letter-spacing:-.065em;line-height:1.12;margin:23px 0}.dialogue-page h1:focus{outline:none}.dialogue-page h1:focus-visible{outline:3px solid var(--orange);outline-offset:8px}.dialogue-lead{font-size:clamp(16px,2vw,19px);line-height:1.75;color:var(--muted);max-width:62ch}.dialogue-explainer{margin:52px 0 40px}.dialogue-explainer h2{font-size:24px;letter-spacing:-.04em}.dialogue-explainer ul{list-style:none;margin:20px 0 0;padding:0;border-top:1px solid var(--line)}.dialogue-explainer li{border-bottom:1px solid var(--line);padding:17px 0;line-height:1.6}.dialogue-explainer li:before{content:'✓';font-weight:850;color:var(--primary);margin-right:14px}.dialogue-return{min-height:48px;padding:13px 20px;display:inline-flex;align-items:center;justify-content:center;border-radius:11px;background:var(--primary);color:var(--bg);font-weight:800;font-size:13px;text-decoration:none}.dark .dialogue-return{color:#17102f}
+@media(max-width:960px){.navlinks{gap:12px}.nav{gap:14px}.navlinks a{font-size:12px}}
+@media(max-width:700px){.navlinks{display:none!important}.menu-toggle{display:grid;margin-left:auto}.head-actions{margin-left:auto}.dialogue-teaser{padding-top:32px}.dialogue-teaser-link{grid-template-columns:1fr;gap:20px}.dialogue-ghost{grid-template-columns:1fr 1fr}.dialogue-speaker{min-height:91px;grid-template-columns:1fr}.dialogue-page{padding-top:67px;padding-bottom:80px}}
+@media(max-width:390px){.dialogue-ghost{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.dialogue-teaser-link{transition:none}.dialogue-teaser-link:hover{transform:none}}
+
+/* FLOATING GLASS NAVIGATION · header-only refinements */
+.site-header{
+  position:sticky;
+  top:0;
+  z-index:50;
+  padding:15px 0 11px;
+  background:transparent;
+  border:0;
+  -webkit-backdrop-filter:none;
+  backdrop-filter:none;
+}
+.site-header .nav{
+  width:min(1224px,calc(100% - 40px));
+  min-height:76px;
+  margin-inline:auto;
+  padding:12px 17px 12px 21px;
+  gap:18px;
+  border-radius:22px;
+  border:1px solid color-mix(in srgb,var(--line) 78%,transparent);
+  background:color-mix(in srgb,var(--surface) 79%,transparent);
+  -webkit-backdrop-filter:blur(26px) saturate(155%);
+  backdrop-filter:blur(26px) saturate(155%);
+  box-shadow:0 2px 3px rgba(29,23,65,.02), 0 12px 45px rgba(29,23,65,.10);
+}
+.site-header .navlinks{
+  display:flex;
+  align-items:center;
+  gap:3px;
+  margin-left:auto;
+}
+.site-header .navlinks a{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  white-space:nowrap;
+  min-height:44px;
+  padding:9px 12px;
+  border-radius:12px;
+  font-size:13px;
+  font-weight:650;
+  color:var(--ink);
+  transition:background-color .18s ease,color .18s ease;
+}
+.site-header .navlinks a:hover,
+.site-header .navlinks a:focus-visible{
+  color:var(--primary);
+  background:var(--primary-soft);
+}
+.site-header .navlinks .dialogue-top-link{
+  gap:7px;
+  padding-right:9px;
+}
+.site-header .dialogue-soon-badge{
+  font-size:10px;
+  padding:3px 7px;
+  background:var(--beige);
+  color:var(--ink);
+  border:1px solid color-mix(in srgb,var(--line) 88%,transparent);
+}
+.site-header .head-actions{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-left:0;
+  padding-left:17px;
+  border-left:1px solid var(--line);
+}
+.site-header .free-label{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:34px;
+  padding:7px 11px;
+  white-space:nowrap;
+  font-size:11px;
+}
+.site-header .icon-button{
+  flex-shrink:0;
+  background:color-mix(in srgb,var(--surface) 70%,transparent);
+}
+.site-header .mobile-menu[hidden]{display:none!important}
+.site-header .mobile-menu{
+  width:min(520px,calc(100% - 36px));
+  margin:8px auto 0;
+  padding:13px 18px 15px;
+  border:1px solid var(--line);
+  border-radius:19px;
+  background:color-mix(in srgb,var(--surface) 90%,transparent);
+  -webkit-backdrop-filter:blur(24px) saturate(150%);
+  backdrop-filter:blur(24px) saturate(150%);
+  box-shadow:0 20px 44px rgba(29,23,65,.14);
+}
+.site-header .mobile-menu a{
+  min-height:48px;
+  border-bottom:1px solid color-mix(in srgb,var(--line) 60%,transparent);
+}
+.site-header .mobile-menu .mobile-free-label{
+  display:inline-flex;
+  align-items:center;
+  margin-top:12px;
+  min-height:36px;
+  padding:8px 13px;
+  border-radius:999px;
+  background:var(--mint);
+  color:var(--teal);
+  font-size:12px;
+  font-weight:750;
+}
+:root.dark .site-header .nav{
+  background:color-mix(in srgb,var(--surface) 77%,transparent);
+  border-color:color-mix(in srgb,var(--line) 84%,transparent);
+  box-shadow:0 14px 48px rgba(0,0,0,.28);
+}
+@media(max-width:1120px){
+  .site-header .navlinks{display:none!important}
+  .site-header .menu-toggle{display:grid;margin-left:0}
+  .site-header .head-actions{margin-left:auto;border-left:0;padding-left:0}
+}
+@media(max-width:700px){
+  .site-header{padding:10px 0 7px}
+  .site-header .nav{width:calc(100% - 24px);padding:9px 12px 9px 15px;min-height:66px;border-radius:18px;gap:9px}
+  .site-header .nav .brand{font-size:24px}
+  .site-header .head-actions{gap:8px}
+  .site-header .free-label{display:none}
+  .site-header .icon-button{width:43px;height:43px}
+}
+@media(prefers-reduced-motion:reduce){.site-header .navlinks a{transition:none}}
+
+
+/* AKORA / Layout refinement v3
+   Wider editorial grid, line-free section transitions, floating glass navigation.
+   Preserves all application UI behaviour and the current design tokens. */
+
+/* 1. A connected, responsive content canvas. No 1,152px bottleneck. */
+:root { --page-max: 1388px; --page-gutter: clamp(16px, 3.3vw, 48px); }
+.container {
+  width: min(var(--page-max), calc(100% - (var(--page-gutter) * 2)));
+  margin-inline: auto;
+}
+.site-header .nav {
+  width: min(1392px, calc(100% - (var(--page-gutter) * 1.35)));
+  padding-inline: clamp(18px, 2.15vw, 32px);
+  border-radius: 22px;
+}
+
+/* 2. A more grounded hero: confident type and less disconnected space. */
+.hero {
+  grid-template-columns: minmax(0, 1.13fr) minmax(310px, .87fr);
+  gap: clamp(28px, 4vw, 66px);
+  padding-top: clamp(62px, 6.6vw, 104px);
+  padding-bottom: clamp(45px, 4vw, 64px);
+}
+.hero h1 { font-size: clamp(52px, 6.9vw, 94px); line-height: 1.045; margin: 23px 0 24px; letter-spacing: -.075em; }
+.hero-lede { font-size: clamp(16px, 1.33vw, 18px); line-height: 1.72; max-width: 580px; }
+.hero-secondary { margin-top: 29px; }
+.language-art { height: 315px; }
+.art-orbit { width: 365px; height: 277px; right: 34px; }
+.w1 { top: 14px; right: 68px; }
+.w2 { top: 119px; right: 150px; }
+.w3 { bottom: 0; right: 33px; }
+
+/* 3. One clear tool surface, not a stack of horizontal rules. */
+.tool { border-color: color-mix(in srgb, var(--line) 72%, transparent); border-radius: 26px; box-shadow: 0 28px 86px rgba(25,19,64,.075), 0 2px 14px rgba(25,19,64,.035); }
+.tool-top { padding: 36px clamp(25px, 3.8vw, 52px) 12px; border-bottom: 0; align-items: flex-end; }
+.tool-title { font-size: clamp(23px, 2.2vw, 29px); }
+.tool-main { padding: 32px clamp(25px, 3.8vw, 52px) 30px; }
+.lang-picker { gap: 13px; margin-bottom: 33px; }
+.lang-tab { min-height: 67px; padding-inline: 22px; }
+.tool-grid { grid-template-columns: minmax(0, 1.7fr) minmax(290px, .93fr); gap: 32px; }
+.tool-grid>.voice-side { border-left: 0; padding: 21px 21px 19px; border-radius: 18px; background: color-mix(in srgb,var(--bg) 63%,var(--surface)); }
+.voice-list { gap: 10px; }
+.voice-option { min-height: 78px; }
+.textentry { min-height: 248px; padding: 21px 23px; }
+.tool-bottom { border-top:0; margin: 0 clamp(25px, 3.8vw, 52px); padding: 17px 0 23px; background: transparent; }
+.notice { border-top:0; padding: 0 clamp(25px, 3.8vw, 52px) 26px; }
+.recents { margin: 22px 0 0; border:0; }
+.recents>summary { padding: 18px 3px; }
+
+/* 4. Section differentiation through composition and tonal regions, not lines. */
+.section { padding: clamp(83px, 7.4vw, 113px) 0; }
+.section.alt { background:transparent; border:0; }
+.section-heading { font-size: clamp(36px, 4vw, 58px); line-height: 1.09; max-width: 750px; }
+.section-summary { max-width: 530px; font-size: 15px; line-height: 1.8; }
+
+/* How it works sits in a wide, warm, inset editorial panel. */
+#how { padding: 82px 0 50px; }
+#how>.container {
+  width: min(var(--page-max), calc(100% - (var(--page-gutter) * 2)));
+  border-radius: clamp(22px, 2.6vw, 36px);
+  background: linear-gradient(125deg, color-mix(in srgb, var(--primary-soft) 72%,var(--surface)) 0%, color-mix(in srgb,var(--surface) 76%,var(--bg)) 100%);
+  padding: clamp(35px, 5.1vw, 74px);
+}
+.steps { margin-top: 52px; gap: clamp(18px, 3.4vw, 52px); }
+.step { padding: 0; border: 0; }
+.step-number { display: inline-grid; place-items:center; width: 61px; height: 61px; border-radius: 18px; background: color-mix(in srgb, var(--surface) 85%, transparent); font-size: 27px; color:var(--primary); }
+.step h3 { margin-top: 22px; font-size: 19px; }
+.step p { max-width: 330px; font-size: 14px; line-height: 1.75; }
+
+/* Voices and languages alternate rhythm through the elements, not background cuts. */
+#voices { padding-top: 94px; padding-bottom: 92px; }
+.voice-showcase { gap: 22px; margin-top: 40px; }
+.showcase-card { min-height: 252px; border:0; border-radius: 24px; padding: clamp(25px, 2.65vw, 40px); }
+.showcase-card h3 { font-size: 25px; }
+#languages { padding-top: 92px; padding-bottom: 89px; }
+#languages .language-list { margin-top: 43px; gap: 20px; }
+.language-card { min-height: 255px; border: 1px solid color-mix(in srgb,var(--line) 50%,transparent); border-radius: 22px; padding: clamp(25px, 2.55vw, 36px); box-shadow: 0 12px 36px rgba(25,19,64,.027); }
+.language-phrase { margin-top: 36px; }
+
+/* Dialogue is a featured, gently tinted story, not another bordered rectangle. */
+.dialogue-teaser { padding-top: 24px; padding-bottom: 50px; }
+.dialogue-teaser-link {
+  border: 0;
+  border-radius: 30px;
+  padding: clamp(32px, 4.9vw, 70px);
+  min-height: 314px;
+  gap: clamp(30px, 5vw, 74px);
+  background: linear-gradient(115deg, color-mix(in srgb,var(--primary-soft) 80%,var(--surface)), color-mix(in srgb,var(--beige) 46%,var(--surface)));
+  box-shadow: 0 16px 52px rgba(25,19,64,.04);
+}
+.dialogue-teaser-link:hover { border:0; box-shadow: 0 24px 58px rgba(25,19,64,.075); }
+.dialogue-teaser-text h2 { font-size: clamp(33px, 3.8vw, 51px); }
+.dialogue-teaser-text p { font-size: 15px; line-height: 1.75; max-width: 48ch; }
+.dialogue-speaker { background: color-mix(in srgb,var(--surface) 90%,transparent); border:1px solid color-mix(in srgb,var(--line) 58%,transparent); }
+
+/* The FAQ uses quietly separated responsive rows, without full-width rules. */
+#faq { padding-top: 73px; padding-bottom: 115px; }
+.faq-split { grid-template-columns: minmax(0,.8fr) minmax(0,1.1fr); gap: clamp(44px, 7vw, 132px); }
+.faq-list details { border:0; border-radius:14px; padding:0 19px; margin-bottom:6px; background:color-mix(in srgb,var(--surface) 73%,var(--bg)); transition: background .2s ease; }
+.faq-list details[open],.faq-list details:hover { background:var(--surface); }
+.faq-list summary { padding: 20px 45px 20px 3px; min-height:60px; line-height:1.55; }
+.faq-list details p { padding:0 4px; margin-bottom:22px; }
+
+/* Legal and Coming Soon: readable cards instead of ruled pages. */
+.inner-page { padding-top: 72px; }
+.content-paper { max-width: 980px; padding: clamp(26px, 3vw, 49px); border:0; box-shadow: 0 10px 40px rgba(25,19,64,.04); }
+.dialogue-page { max-width: 980px; padding-top:88px; }
+.dialogue-explainer ul,.dialogue-explainer li { border:0; }
+.dialogue-explainer li { padding: 15px 0; }
+footer { border:0; padding-top:79px; }
+.footer-bottom { border-top:0; padding-top:15px; }
+
+/* 5. Responsive layout: comfortable 14–24px phone gutters and no overflow. */
+@media (max-width: 1120px) {
+  .hero { grid-template-columns: minmax(0,1.15fr) minmax(235px,.85fr); gap:16px; }
+  .art-orbit { right:0; }
+  .tool-grid { grid-template-columns: minmax(0,1.4fr) minmax(270px, .9fr); gap:18px; }
+  .tool-grid>.voice-side { padding:18px; }
+}
+@media (max-width: 760px) {
+  :root { --page-gutter: 20px; }
+  .hero { grid-template-columns:1fr; padding-top:60px; padding-bottom:40px; }
+  .language-art { display:none; }
+  .tool-top { padding: 27px 26px 8px; }
+  .tool-main { padding: 26px 26px 17px; }
+  .tool-grid { grid-template-columns:1fr; gap:19px; }
+  .tool-grid>.voice-side { border:0; padding:22px; margin-top:3px; }
+  .tool-bottom { margin-inline:26px; }
+  .notice { padding-inline:26px; }
+  .section { padding:80px 0; }
+  #how { padding-top:70px; }
+  #how>.container { padding:34px; }
+  .steps { gap:26px; }
+  .faq-split { grid-template-columns:1fr; gap:30px; }
+  .dialogue-teaser-link { grid-template-columns:1fr; }
+}
+@media (max-width: 480px) {
+  :root { --page-gutter: 14px; }
+  .site-header .nav { width:calc(100% - 20px); padding-inline:13px; }
+  .hero { padding-top:42px; padding-bottom:31px; }
+  .hero h1 { font-size: clamp(43px,11.2vw,55px); line-height:1.07; }
+  .hero-lede { font-size:15px; line-height:1.7; }
+  .tool { border-radius:21px; }
+  .tool-top { padding:24px 20px 8px; }
+  .tool-main { padding:23px 20px 14px; }
+  .tool-grid { gap:18px; }
+  .tool-grid>.voice-side { padding:17px 14px; border-radius:14px; }
+  .tool-bottom { margin-inline:20px; padding-bottom:19px; }
+  .notice { padding:0 20px 20px; }
+  .lang-tab { padding:11px 8px; }
+  .section { padding:69px 0; }
+  #how { padding:60px 0 28px; }
+  #how>.container { padding:28px 24px; border-radius:23px; }
+  .steps { margin-top:35px; }
+  .step-number { width:51px; height:51px; font-size:23px; border-radius:14px; }
+  .section-heading { font-size:clamp(33px,9vw,42px); }
+  #voices { padding-top:63px; padding-bottom:63px; }
+  #languages { padding:62px 0; }
+  #languages .language-list { gap:12px; margin-top:31px; }
+  .dialogue-teaser { padding:10px 0 30px; }
+  .dialogue-teaser-link { padding:27px 24px; min-height:0; gap:21px; border-radius:22px; }
+  .dialogue-teaser-text h2 { font-size:34px; }
+  #faq { padding:65px 0 90px; }
+  .faq-list details { padding-inline:15px; }
+  footer { padding-top:55px; }
+}
+@media(prefers-reduced-motion:reduce) { .faq-list details { transition:none; } }
+
+/* Dark theme preserves the same quiet depth without washed-out separators. */
+:root.dark .tool { box-shadow:0 26px 90px rgba(0,0,0,.23); }
+:root.dark #how>.container { background:linear-gradient(120deg,#24223e,#1c1b31); }
+:root.dark .dialogue-teaser-link { background:linear-gradient(120deg,#302c4d,#29263b); }
+:root.dark .step-number { background:#302e51; }
+:root.dark .faq-list details { background: color-mix(in srgb,var(--surface) 85%,var(--bg)); }
+:root.dark .faq-list details[open],:root.dark .faq-list details:hover { background:var(--surface); }
+
+
+/* Real service integration: result links and clip rows */
+.result-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px}.result-actions a.secondary{display:inline-flex;align-items:center;text-decoration:none}
+.result-actions a:not(.secondary){color:var(--primary);font-size:13px;font-weight:700}
+.history-main{flex:1;min-width:0}.history-main audio{display:block;width:100%;max-width:420px;margin-top:9px}
+.history-btns{display:flex;gap:8px;align-items:center;flex-shrink:0}.history-link{border:1px solid var(--line);background:var(--surface);padding:8px 11px;border-radius:8px;color:var(--ink);font-size:13px;text-decoration:none}
+@media(max-width:560px){.history-row{flex-direction:column;align-items:stretch}.history-btns{justify-content:flex-start}}
+[data-showcase][hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <nav class="nav container" aria-label="Main navigation">
+    <a class="brand" href="#home" aria-label="Akora home"><span class="mark" aria-hidden="true"></span>akora<span style="color:var(--orange)">.</span></a>
+    <div class="navlinks">
+      <a href="#tool">Text to speech</a>
+      <a href="#voices">Voices</a>
+      <a href="#/dialogue" aria-label="Studio dialogue, coming soon" class="dialogue-top-link">Studio dialogue <span class="dialogue-soon-badge">Soon</span></a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <div class="head-actions">
+      <span class="free-label">Free to use</span>
+      <button type="button" id="menuToggle" class="icon-button menu-toggle" aria-controls="mobileMenu" aria-expanded="false" aria-label="Open navigation">☰</button>
+      <button class="icon-button" id="theme" type="button" aria-label="Switch to dark theme" title="Change theme">☾</button>
+    </div>
+  </nav>
+  <div id="mobileMenu" class="mobile-menu" hidden>
+    <a href="#tool">Text to speech</a>
+    <a href="#voices">Voices</a>
+    <a href="#/dialogue" aria-label="Studio dialogue, coming soon">Studio dialogue <span class="dialogue-soon-badge">Soon</span></a>
+    <a href="#faq">FAQ</a>
+    <span class="mobile-free-label">Free to use</span>
+  </div>
+</header>
+<main id="app"></main>
+<footer><div class="container"><div class="footer-content"><div class="footer-brand"><a class="brand" href="#home"><span class="mark" aria-hidden="true"></span>akora.</a><p>A little closer to the languages we speak, and the stories we share.</p></div><div class="foot-col"><h4>Product</h4><a href="#tool">Text to speech</a><a href="#voices">Voices</a><a href="#/dialogue" aria-label="Dialogue, coming soon">Dialogue · Soon</a></div><div class="foot-col"><h4>Support</h4><a href="#faq">FAQ</a><a href="#report">Report a problem</a><a href="#credits">Credits</a></div><div class="foot-col"><h4>Legal</h4><a href="#terms">Terms</a><a href="#privacy">Privacy</a><a href="#acceptable">Acceptable use</a><a href="#consent">Voice and consent</a></div></div><div class="footer-bottom"><span>© Akora · Early version</span><span>Made with Ghanaian languages in mind.</span></div></div></footer>
+<div id="modalWrap" class="hidden" aria-hidden="true"><div id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"></div></div>
+<script>
+const configs={Twi:{status:'Best tested',short:'tw',phrase:'Akwaaba',note:'Names and mixed-language text may still sound wrong.'},Ewe:{status:'Beta',short:'ee',phrase:'Woezɔ',note:'A beta language. Some phrases need more testing.'},Ga:{status:'Beta',short:'gaa',phrase:'Ojekoo',note:'A beta language. Pronunciation may vary.'}};
+const faqs=[['Is it free?','Yes. Akora is intended to be free, subject to fair-use limits.'],['Do I need an account?','No. You can use Akora without signing in.'],['Can I enter English text?','Yes. Akora will first ask you to review a translation into your chosen language.'],['Which languages can I use?','Twi, Ewe and Ga. Twi is currently the best-tested language in the plan, while Ewe and Ga are beta.'],['How accurate is the speech?','Speech and translation may contain mistakes, especially for names and mixed-language text. Always listen and check.'],['What is the text limit?','The current design allows 500 characters per generation. Daily and per-minute limits will be confirmed by the service.'],['Where is my text stored?','Your text is sent to the Akora service so it can make your audio. This version does not keep a copy on the server. Your recent clips stay in this browser tab only and disappear when you close it. Hosting and logging details must be confirmed before launch.'],['How are numbers and names read?','Akora reads long numbers and phone numbers digit by digit and tries to say English words the English way. Please listen carefully and report errors, especially for names.'],['Can I choose a voice?','Yes. Choose the female or male voice when both are offered. Sound previews will appear once samples have been approved.'],['How can I report a mistake?','Use “Report a problem” near an audio result, or the footer link.']];
+const info={terms:['Terms of use','Akora is intended as a free experimental text-to-speech service. Generated audio may be incorrect and should not be used for safety-critical decisions. Terms need legal review before launch.'],privacy:['Privacy','When you generate speech, your text is sent to the Akora service and, depending on how it is set up, to the speech provider that makes the audio. This version does not save your text or audio on the server. Your recent clips are kept only in this browser tab. Retention, logging and any provider terms must be confirmed before launch.'],acceptable:['Acceptable use','Do not use generated audio to impersonate real speakers, deceive people, harass others or create unlawful material. Clearly identify speech as AI-generated when context requires it.'],consent:['Voice and consent','Akora produces synthetic speech. The project team must confirm that each model and voice uses recordings with appropriate permission, licence and speaker consent. Do not represent synthetic voices as recordings of the original speakers.'],credits:['Credits and acknowledgements','The team will credit model contributors, relevant research, datasets, language communities and speakers once their identities, licences and attribution requirements are verified.'],report:['Report a problem','If the speech sounds wrong, note the language, the voice you used, and the problematic words. A secure feedback destination is still to be confirmed by the project team.']};
+const store={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
+const CODE={Twi:'tw',Ewe:'ee',Ga:'gaa'},NAME_BY_CODE={tw:'Twi',ee:'Ewe',gaa:'Ga',en:'English'};
+let MAX_CHARS=500,offered=['female','male'],busy=false,demoMode=false;
+class ApiError extends Error{constructor(message,status,retry){super(message);this.status=status;this.retry=retry||0}}
+async function api(path,body){let res;try{res=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})}catch{throw new ApiError('We could not reach the server. Check your connection and try again.',0)}
+if(!res.ok){let detail='';try{const d=await res.json();if(typeof d.detail==='string')detail=d.detail}catch{}throw new ApiError(detail||'Something went wrong with that request.',res.status,Number(res.headers.get('Retry-After'))||0)}return res}
+const state={lang:store.get('akora-lang')||'Twi',voice:store.get('akora-voice')||'female',clips:[],pending:null,timer:null};const app=document.querySelector('#app');
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function voiceOption(v){return `<div class="voice-option ${state.voice===v?'chosen':''}" data-voice="${v}" role="radio" tabindex="0" aria-checked="${state.voice===v}" aria-label="${v} voice"><span class="voice-symbol" aria-hidden="true">${v==='female'?'◕':'◒'}</span><div class="voice-meta"><strong>${v==='female'?'Female':'Male'} voice</strong><small>${v==='female'?'Warm & clear':'Calm & steady'}</small></div><button type="button" class="preview" data-preview="${v}" aria-label="Preview ${v} voice">▶</button></div>`}
+function renderHome(){return `<div id="home"><div class="container"><section class="hero"><div><span class="eyebrow">A voice for our languages</span><h1>Let your words<br>be <em>heard.</em></h1><p class="hero-lede">Turn writing into speech in Twi, Ewe and Ga. Or start in English and review a translation before you listen.</p><div class="hero-secondary"><span>No sign-up</span><span class="dot"></span><span>Free to use</span><span class="dot"></span><span>Made for everyday voices</span></div></div><div class="language-art" aria-hidden="true"><div class="art-orbit"></div><div class="word-card w1"><span>Akwaaba.</span><small>Twi</small></div><div class="word-card w2"><span>Woezɔ.</span><small>Ewe</small></div><div class="word-card w3"><span>Ojekoo.</span><small>Ga</small></div></div></section><section class="tool" id="tool" aria-label="Text to speech generator"><div class="tool-top"><div><span class="tool-kicker">Text → Speech</span><h2 class="tool-title">Turn your text into audio</h2></div><p class="tool-step-note">Choose. Type. Listen.</p></div><div class="tool-main"><p class="form-label"><span class="step-index">01</span>Choose a language</p><div class="lang-picker" role="group" aria-label="Language">${Object.entries(configs).map(([l,c])=>`<button type="button" class="lang-tab ${state.lang===l?'active':''}" data-lang="${l}" aria-pressed="${state.lang===l}"><strong>${l}</strong><small class="${l==='Twi'?'':'beta'}">${c.status}</small></button>`).join('')}</div><div class="tool-grid"><div class="text-side"><div class="field-top"><label for="text" class="form-label"><span class="step-index">02</span>Your text</label><button class="text-clear" id="clear" type="button">Clear text</button></div><textarea id="text" class="textentry" maxlength="2000" aria-describedby="counter texthelp" placeholder="Type or paste in ${state.lang}, or enter English..."></textarea><div class="under-input"><p class="microcopy" id="texthelp">We'll check the language before generating.</p><span id="counter" class="counter" aria-live="polite">0 / ${MAX_CHARS}</span></div></div><div class="voice-side"><p class="form-label"><span class="step-index">03</span>Choose a voice</p><div class="voice-list">${offered.map(voiceOption).join('')}</div><p class="voice-note">Preview samples will be available after voice approval.</p></div></div></div><div id="demoNotice" class="tool-state hidden"><div class="status warn"><strong>Demo mode</strong><p>This copy of Akora is connected to a test voice. You will hear a short tone, not speech.</p></div></div><div id="toolStatus" class="tool-state" role="status" aria-live="polite"></div><div class="tool-bottom"><div class="bottom-copy"><span class="circle-check">✓</span><span>No account needed. Generate when you're ready.</span></div><button id="generate" class="primary" type="button" disabled>Generate speech <span class="arrow" aria-hidden="true">↗</span></button></div><div class="notice"><span class="asterisk">✳</span><p>AI-generated speech and translation may contain mistakes, especially for names, numbers and mixed-language text.</p></div></section><details class="recents"><summary><span class="recents-heading">Recent clips <span>Kept in this browser tab only</span></span><span class="summary-arrow" aria-hidden="true">⌄</span></summary><div class="history-content"><div id="recentList" class="microcopy">No clips yet.</div><div class="history-actions"><button id="clearall">Clear history</button></div><p class="microcopy">Clips last only for this tab and disappear when you close it.</p></div></details></div><section class="section alt" id="how"><div class="container"><span class="eyebrow">Simple by design</span><h2 class="section-heading">Your voice, in three steps.</h2><div class="steps"><div class="step"><span class="step-number">01.</span><h3>Pick a language</h3><p>Start with Twi, Ewe or Ga and choose an available voice.</p></div><div class="step"><span class="step-number">02.</span><h3>Write your words</h3><p>Paste a message or type in English to review a translation first.</p></div><div class="step"><span class="step-number">03.</span><h3>Listen & download</h3><p>Generate your clip, play it back and save it when ready.</p></div></div></div></section><section class="section" id="voices"><div class="container"><div class="section-topline"><div><span class="eyebrow">Meet the voices</span><h2 class="section-heading">Choose how your<br>words sound.</h2></div><p class="section-summary">Two simple voice options. Available languages and approved audio previews will be confirmed before launch.</p></div><div class="voice-showcase"><article class="showcase-card" data-showcase="female"><span class="eyebrow">Voice 01</span><span class="big-graphic" aria-hidden="true">♪</span><h3>Female voice</h3><p>Warm and clear. A gentle way to bring text to life.</p><button type="button" class="link-btn" data-feature="sample">▶ Preview coming soon</button></article><article class="showcase-card" data-showcase="male"><span class="eyebrow">Voice 02</span><span class="big-graphic" aria-hidden="true">♫</span><h3>Male voice</h3><p>Calm and steady. Made for everyday speech.</p><button type="button" class="link-btn" data-feature="sample">▶ Preview coming soon</button></article></div><p class="microcopy" style="margin-top:19px">Learn how voices are created in the <a href="#consent" style="color:var(--primary)">voice and consent note</a>.</p></div></section><section class="dialogue-teaser container" aria-label="Upcoming feature"><a href="#/dialogue" class="dialogue-teaser-link" aria-label="Dialogue Studio, coming soon. Learn more"><div class="dialogue-teaser-text"><span class="dialogue-badge">Coming soon</span><h2>Dialogue Studio</h2><p>Write a conversation between two speakers and hear each line in its own voice. Twi and Ga.</p><span class="dialogue-learn">Learn more <span aria-hidden="true">↗</span></span></div><div class="dialogue-ghost" aria-hidden="true"><div class="dialogue-speaker"><strong>Kofi</strong><small>Male voice · Twi or Ga</small><span></span></div><div class="dialogue-speaker"><strong>Ama</strong><small>Female voice · Twi or Ga</small><span></span></div></div></a></section><section class="section" id="faq"><div class="container faq-split"><div><span class="eyebrow">Good to know</span><h2 class="section-heading">Questions,<br>answered.</h2><p class="section-summary">A few things to know before you create your first clip.</p></div><div class="faq-list">${faqs.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div></div></section></div>`}
+function renderInfo(key){let [t,body]=info[key];return `<section class="inner-page container"><a class="back-link" href="#home">← Back to Akora</a><h1>${t}</h1><p class="page-note">Akora · informational draft</p><article class="content-paper"><p>${body}</p><p>These details are presented for product design only. Verify the final policy and operating details before launch.</p></article></section>`}
+function dialoguePage(){return `<section class="dialogue-page container"><span class="dialogue-badge">Coming soon</span><h1 tabindex="-1" id="dialogueHeading">Dialogue Studio is coming soon</h1><p class="dialogue-lead">This feature isn't available yet. We're building it so you can create conversations between two speakers in Twi and Ga.</p><div class="dialogue-explainer"><h2>What it will do</h2><ul><li>Write a line for Kofi and a line for Ama.</li><li>Hear each in its own voice, male and female.</li><li>Get each line as its own clip, in order, ready to download.</li><li>Available for Twi and Ga.</li></ul></div><a class="dialogue-return" href="#home">Back to text to speech</a></section>`}
+const initialTitle=document.title;
+let routeRobots=null;
+function setDialogueRobots(enabled){const existing=document.querySelector('meta[name="robots"]');if(enabled){if(!existing){routeRobots=document.createElement('meta');routeRobots.name='robots';document.head.appendChild(routeRobots)}else if(!routeRobots){routeRobots=existing;routeRobots.dataset.akoraPrevious=existing.content}routeRobots.content='noindex, nofollow'}else if(routeRobots){if(routeRobots.dataset.akoraPrevious!==undefined){routeRobots.content=routeRobots.dataset.akoraPrevious;delete routeRobots.dataset.akoraPrevious}else routeRobots.remove();routeRobots=null}}
+function route(){let id=decodeURIComponent(location.hash.slice(1));if(id==='languages'){history.replaceState(null,'',location.pathname+location.search+'#tool');id='tool'}const menu=document.getElementById('mobileMenu'),toggle=document.getElementById('menuToggle');if(menu){menu.hidden=true;toggle?.setAttribute('aria-expanded','false')}const isDialogue=id==='/dialogue'||id==='dialogue';setDialogueRobots(isDialogue);document.title=isDialogue?'Dialogue Studio is coming soon | Akora':initialTitle;if(isDialogue){app.innerHTML=dialoguePage();window.scrollTo({top:0,behavior:'instant'});requestAnimationFrame(()=>document.getElementById('dialogueHeading')?.focus());return}if(info[id]){app.innerHTML=renderInfo(id);window.scrollTo(0,0);return}if(!document.getElementById('tool')){app.innerHTML=renderHome();wire()}if(id&&id!=='home'){requestAnimationFrame(()=>document.getElementById(id)?.scrollIntoView({behavior:'instant',block:'start'}))}else if(id==='home'){window.scrollTo({top:0,behavior:'instant'})}}
+function syncLang(){document.querySelectorAll('[data-lang]').forEach(el=>{const active=el.dataset.lang===state.lang;el.classList.toggle('active',active);el.setAttribute('aria-pressed',active)});const text=document.getElementById('text');if(text)text.placeholder=`Type or paste in ${state.lang}, or enter English...`;resetResult()}
+function resetResult(){document.getElementById('toolStatus')?.replaceChildren()}
+function selectVoice(v){if(!offered.includes(v))return;state.voice=v;store.set('akora-voice',v);document.querySelectorAll('[data-voice]').forEach(el=>{const selected=el.dataset.voice===v;el.classList.toggle('chosen',selected);el.setAttribute('aria-checked',String(selected))});resetResult()}
+function previewSoon(){noticeDialog('Voice samples coming soon','Approved sample files have not been added yet. We won’t pretend a voice is playing when there is no audio.')}
+function bindVoices(){document.querySelectorAll('[data-voice]').forEach(card=>{card.addEventListener('click',e=>{if(e.target.closest('[data-preview]'))return;selectVoice(card.dataset.voice)});card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();selectVoice(card.dataset.voice)}})});document.querySelectorAll('[data-preview]').forEach(b=>b.onclick=previewSoon)}
+function paintVoices(){const list=document.querySelector('.voice-list');if(list){list.innerHTML=offered.map(voiceOption).join('');bindVoices()}document.querySelectorAll('[data-showcase]').forEach(el=>{el.hidden=!offered.includes(el.dataset.showcase)})}
+function applyOffered(list){const valid=['female','male'].filter(v=>list.includes(v));if(!valid.length)return;offered=valid;if(!offered.includes(state.voice)){state.voice=offered[0];store.set('akora-voice',state.voice)}paintVoices()}
+function updateCounter(){const text=document.getElementById('text'),counter=document.getElementById('counter'),generate=document.getElementById('generate');if(!text||!counter)return;const n=[...text.value].length;counter.textContent=`${n} / ${MAX_CHARS}`;const bad=n>MAX_CHARS;counter.classList.toggle('bad',bad);text.classList.toggle('too-long',bad);if(generate)generate.disabled=busy||!text.value.trim()||bad}
+function setBusy(b){busy=b;updateCounter()}
+function applyDemo(){document.getElementById('demoNotice')?.classList.toggle('hidden',!demoMode)}
+function wire(){const text=document.getElementById('text'),generate=document.getElementById('generate');text.addEventListener('input',updateCounter);document.getElementById('clear').onclick=()=>{text.value='';updateCounter();resetResult();text.focus()};document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{state.lang=b.dataset.lang;store.set('akora-lang',state.lang);syncLang()});bindVoices();document.querySelectorAll('[data-feature="sample"]').forEach(b=>b.onclick=previewSoon);generate.onclick=()=>detect(text.value);document.getElementById('clearall').onclick=()=>{state.clips.splice(0).forEach(c=>URL.revokeObjectURL(c.url));recent()};paintVoices();applyDemo();updateCounter();recent()}
+function addClip(c){state.clips.unshift(c);while(state.clips.length>6)URL.revokeObjectURL(state.clips.pop().url);recent()}
+function recent(){const out=document.getElementById('recentList');if(!out)return;out.innerHTML=state.clips.length?state.clips.map((c,i)=>`<div class="history-row"><div class="history-main"><p><strong>${esc(c.text.slice(0,90))}</strong><br><span class="microcopy">${esc(c.lang)} · ${esc(c.voice)} voice · This tab only</span></p><audio controls preload="none" src="${c.url}"></audio></div><div class="history-btns"><a class="history-link" href="${c.url}" download="${esc(c.fn)}">Download</a><button type="button" data-delete="${i}">Delete</button></div></div>`).join(''):'No clips yet. Your recent clips will appear here.';out.querySelectorAll('[data-delete]').forEach(b=>b.onclick=()=>{const [c]=state.clips.splice(Number(b.dataset.delete),1);if(c)URL.revokeObjectURL(c.url);recent()})}
+function status(html,kind=''){const el=document.getElementById('toolStatus');if(el)el.innerHTML=`<div class="status ${kind}">${html}</div>`}
+function modal(title,body,actions){const wrap=document.getElementById('modalWrap');document.getElementById('modal').innerHTML=`<h3 id="modalTitle">${esc(title)}</h3>${body}<div class="modal-actions">${actions.map(([label],i)=>`<button type="button" class="${i===0?'primary':'secondary'}" data-choice="${i}">${esc(label)}</button>`).join('')}</div>`;wrap.classList.remove('hidden');wrap.setAttribute('aria-hidden','false');document.querySelectorAll('[data-choice]').forEach((b,i)=>b.onclick=actions[i][1]);document.querySelector('[data-choice]')?.focus()}
+function close(){const wrap=document.getElementById('modalWrap');wrap.classList.add('hidden');wrap.setAttribute('aria-hidden','true');document.getElementById('modal').innerHTML=''}
+function noticeDialog(t,txt){modal(t,`<p>${esc(txt)}</p>`,[['Got it',close]])}
+function waitText(s){return s>=5400?`${Math.round(s/3600)} hours`:s>=90?`${Math.round(s/60)} minutes`:`${s} seconds`}
+function showError(e){setBusy(false);let title='Something went wrong',msg=e&&e.message?e.message:'Please try again.';if(e instanceof ApiError){if(e.status===0){title='Can’t reach Akora';msg+=' If you opened this page as a file, start the Akora server and open the address it shows, for example http://localhost:8000.'}else if(e.status===429){title='Please slow down';if(e.retry)msg+=` Try again in about ${waitText(e.retry)}.`}else if(e.status>=500){title='The speech service is busy'}else if(e.status===422){title='Please check your text'}}status(`<strong>${esc(title)}</strong><p>${esc(msg)}</p>`,'error')}
+function switchLang(name){state.lang=name;store.set('akora-lang',name);syncLang()}
+function mismatchModal(det,txt){modal('Language doesn’t match',`<p>This looks like <strong>${esc(det)}</strong>, but you selected <strong>${esc(state.lang)}</strong>.</p>`,[[`Switch to ${det}`,()=>{switchLang(det);return confirmed(det,txt)}],[`Keep ${state.lang} and translate`,()=>translate(txt,CODE[det])]])}
+function resolveAs(name,txt){if(name==='English')return translate(txt,'en');if(name===state.lang)return confirmed(state.lang,txt);mismatchModal(name,txt)}
+function handleDetection(d,txt){switch(d.action){case'speak':return confirmed(state.lang,txt);case'translate_then_speak':return translate(txt,'en');case'mismatch_prompt':{const det=NAME_BY_CODE[d.detected_language];if(det&&det!=='English'){mismatchModal(det,txt);return}break}}modal('Confirm the language',`<p>${esc(d.message||'We couldn’t identify this text with confidence. Please choose the language you wrote.')}</p>`,[['This is Twi',()=>resolveAs('Twi',txt)],['This is Ewe',()=>resolveAs('Ewe',txt)],['This is Ga',()=>resolveAs('Ga',txt)],['This is English',()=>resolveAs('English',txt)]])}
+async function detect(value){const txt=(value||'').trim();if(!txt||busy)return;setBusy(true);status('<strong>Checking the language…</strong><p>We’ll confirm what language you wrote before generating.</p><div class="progress-line"><span></span></div>');try{const res=await api('/api/detect',{text:txt,selected_language:CODE[state.lang]});const d=await res.json();resetResult();setBusy(false);return handleDetection(d,txt)}catch(e){showError(e)}}
+async function translate(text,sourceCode){close();if(busy)return;const language=state.lang;setBusy(true);status('<strong>Translating…</strong><p>We’ll show you the translation to review before any speech is made.</p><div class="progress-line"><span></span></div>');try{const res=await api('/api/translate',{text,source_language:sourceCode||'en',target_language:CODE[language]});const d=await res.json();resetResult();setBusy(false);reviewModal(language,d.translated_text)}catch(e){showError(e)}}
+function reviewModal(language,translated){modal('Review your translation',`<p>We translated your text into <strong>${esc(language)}</strong>. Check it, change anything that looks wrong, then generate speech.</p><label for="translated">Reviewed ${esc(language)} text</label><textarea id="translated">${esc(translated)}</textarea>${demoMode?'<p class="modal-note"><strong>Demo mode:</strong> this is a placeholder, not a real translation.</p>':''}<p class="modal-note">Machine translation can contain mistakes. Check it with a speaker if you can.</p>`,[['Generate speech',()=>{const v=document.getElementById('translated').value.trim();if(!v){document.getElementById('translated').focus();return}return confirmed(language,v)}],['Back',close]])}
+function showResult(c){document.getElementById('toolStatus').innerHTML=`<div class="result"><span class="tool-kicker">Your audio</span><h3 class="result-title" id="resultTitle" tabindex="-1">${demoMode?'Test tone ready (demo mode)':'Your audio is ready'}</h3><p class="result-meta">${esc(c.lang)} · ${esc(c.voice)} voice · ${esc(c.fn)}</p>${demoMode?'<p class="microcopy"><strong>Demo mode:</strong> this is a test tone, not speech. Real speech needs a connected voice model.</p>':''}<p style="font-size:13px;line-height:1.7">${esc(c.text.slice(0,300))}${c.text.length>300?'…':''}</p><audio controls src="${c.url}"></audio><p class="microcopy">AI-generated speech. Listen carefully: names, numbers and mixed-language words may be wrong.</p><div class="result-actions"><a class="secondary" href="${c.url}" download="${esc(c.fn)}">↓ Download audio</a><a href="#report">Report a problem ↗</a></div></div>`;document.getElementById('resultTitle')?.focus()}
+async function confirmed(lang,text){close();if(busy)return;setBusy(true);status('<strong>Generating speech…</strong><p>This can take 8–20 seconds. Please keep this page open.</p><div class="progress-line"><span></span></div>');try{const code=CODE[lang],voice=state.voice,res=await api('/api/speak',{text,language:code,voice}),blob=await res.blob(),url=URL.createObjectURL(blob),ext=(res.headers.get('Content-Type')||'').includes('mpeg')?'mp3':'wav',clip={text,lang,voice,url,fn:`akora-${code}-${voice}.${ext}`};addClip(clip);setBusy(false);showResult(clip)}catch(e){showError(e)}}
+function setTheme(){const dark=store.get('akora-theme')==='dark';document.documentElement.classList.toggle('dark',dark);const b=document.getElementById('theme');b.textContent=dark?'☀':'☾';b.setAttribute('aria-label',dark?'Switch to light theme':'Switch to dark theme')};document.getElementById('theme').onclick=()=>{store.set('akora-theme',document.documentElement.classList.contains('dark')?'light':'dark');setTheme()};setTheme();document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});document.getElementById('modalWrap').onclick=e=>{if(e.target.id==='modalWrap')close()};const menuToggle=document.getElementById('menuToggle');const mobileMenu=document.getElementById('mobileMenu');menuToggle.addEventListener('click',()=>{const opening=mobileMenu.hidden;mobileMenu.hidden=!opening;menuToggle.setAttribute('aria-expanded',String(opening));menuToggle.setAttribute('aria-label',opening?'Close navigation':'Open navigation')});window.addEventListener('hashchange',route);let dialogueFeatureEnabled=false;
+async function loadConfig(){try{const r=await fetch('/api/features');if(!r.ok)throw new Error('flags');const d=await r.json();dialogueFeatureEnabled=d?.dialogue?.enabled===true&&Array.isArray(d?.dialogue?.languages)&&d.dialogue.languages.includes('tw')&&d.dialogue.languages.includes('gaa');demoMode=d?.demo===true;applyDemo()}catch{dialogueFeatureEnabled=false}
+try{const r=await fetch('/api/languages');if(r.ok){const d=await r.json();if(Number(d.max_text_length)>0){MAX_CHARS=Number(d.max_text_length);updateCounter()}}}catch{}
+try{const r=await fetch('/api/voices');if(r.ok){const d=await r.json();if(Array.isArray(d.voices))applyOffered(d.voices.map(v=>v.id))}}catch{}}
+route();loadConfig();
+</script>
+</body></html>
